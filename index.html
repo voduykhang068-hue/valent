@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Valentine's Day 14/2 • Nguyễn Võ Thùy Trâm ❤️</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body, html {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: radial-gradient(circle at center, #2b071c 0%, #12020b 60%, #050003 100%);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #fff;
+      user-select: none;
+    }
+
+    /* NỀN TRÁI TIM BAY NHẸ */
+    #bg-hearts {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .bg-heart {
+      position: absolute;
+      bottom: -30px;
+      color: rgba(255, 77, 136, 0.55);
+      animation: floatHeart linear forwards;
+      text-shadow: 0 0 10px rgba(255, 0, 102, 0.7);
+    }
+
+    @keyframes floatHeart {
+      0% {
+        transform: translateY(0) scale(0.7) rotate(0deg);
+        opacity: 0;
+      }
+      15% {
+        opacity: 0.9;
+      }
+      100% {
+        transform: translateY(-110vh) scale(1.25) rotate(25deg);
+        opacity: 0;
+      }
+    }
+
+    /* KHUNG CHÍNH CHỨA PHONG BÌ */
+    .stage {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 26px;
+    }
+
+    .date-badge {
+      padding: 8px 22px;
+      border-radius: 999px;
+      background: rgba(255, 25, 102, 0.18);
+      border: 1px solid rgba(255, 102, 163, 0.45);
+      color: #ffb3d1;
+      font-weight: 600;
+      letter-spacing: 1px;
+      font-size: 0.95rem;
+      box-shadow: 0 0 20px rgba(255, 0, 102, 0.3);
+      backdrop-filter: blur(8px);
+    }
+
+    /* PHONG BÌ 3D */
+    .envelope-wrapper {
+      position: relative;
+      width: 340px;
+      height: 230px;
+      cursor: pointer;
+      perspective: 1000px;
+      transition: transform 0.35s ease;
+    }
+
+    .envelope-wrapper:hover {
+      transform: translateY(-4px);
+    }
+
+    /* THÂN SAU PHONG BÌ */
+    .envelope-back {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(145deg, #c9184a, #800f2f);
+      border-radius: 12px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75), 0 0 35px rgba(255, 20, 100, 0.35);
+      z-index: 1;
+    }
+
+    /* LÁ THƯ BÊN TRONG */
+    .letter {
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      bottom: 12px;
+      height: 205px;
+      background: linear-gradient(180deg, #fff9fb 0%, #ffeef4 100%);
+      color: #4a0e24;
+      border-radius: 10px;
+      padding: 18px 18px 20px;
+      box-shadow: 0 6px 25px rgba(0, 0, 0, 0.35);
+      z-index: 2;
+      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), height 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* KHI MỞ PHONG BÌ: LÁ THƯ TRƯỢT CAO LÊN VÀ MỞ RỘNG */
+    .envelope-wrapper.open .letter {
+      transform: translateY(-135px);
+      height: 335px;
+      z-index: 5;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.65), 0 0 30px rgba(255, 77, 136, 0.45);
+    }
+
+    .letter-header {
+      border-bottom: 1px dashed rgba(201, 24, 74, 0.35);
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      color: #a4133c;
+      font-weight: 700;
+    }
+
+    .letter-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: #c9184a;
+      margin-bottom: 8px;
+    }
+
+    .letter-body {
+      font-size: 0.88rem;
+      line-height: 1.58;
+      color: #3d0c1e;
+      white-space: pre-line;
+      overflow-y: auto;
+      flex: 1;
+      padding-right: 4px;
+    }
+
+    .letter-body::-webkit-scrollbar {
+      width: 4px;
+    }
+    .letter-body::-webkit-scrollbar-thumb {
+      background: rgba(201, 24, 74, 0.4);
+      border-radius: 4px;
+    }
+
+    .letter-sign {
+      margin-top: 10px;
+      text-align: right;
+      font-weight: 700;
+      font-style: italic;
+      color: #c9184a;
+      font-size: 0.88rem;
+      opacity: 0;
+      transition: opacity 0.6s ease;
+    }
+
+    .letter-sign.show {
+      opacity: 1;
+    }
+
+    /* NẾP GẤP TRƯỚC PHONG BÌ (TRÁI, PHẢI, DƯỚI) */
+    .envelope-front {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      pointer-events: none;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .envelope-front::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, #ff4d6d 0%, #c9184a 100%);
+      clip-path: polygon(0 0, 52% 54%, 0 100%);
+    }
+
+    .envelope-front::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(225deg, #ff4d6d 0%, #b51744 100%);
+      clip-path: polygon(100% 0, 48% 54%, 100% 100%);
+    }
+
+    .envelope-bottom {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      pointer-events: none;
+      border-radius: 12px;
+      background: linear-gradient(0deg, #a4133c 0%, #e01e5a 100%);
+      clip-path: polygon(0 100%, 50% 48%, 100% 100%);
+    }
+
+    /* NẮP PHONG BÌ TRÊN */
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 130px;
+      background: linear-gradient(180deg, #ff758f 0%, #d91e53 100%);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      transform-origin: top center;
+      transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1), z-index 0.3s;
+      z-index: 4;
+      border-top-left-radius: 12px;
+      border-top-right-radius: 12px;
+    }
+
+    .envelope-wrapper.open .envelope-flap {
+      transform: rotateX(180deg);
+      z-index: 1;
+    }
+
+    /* DẤU SÁP TRÁI TIM Ở GIỮA */
+    .wax-seal {
+      position: absolute;
+      top: 96px;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #ff4d6d, #800f2f);
+      border: 2px solid rgba(255, 214, 224, 0.7);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5), 0 0 18px rgba(255, 77, 109, 0.8);
+      z-index: 6;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 1.4rem;
+      transition: opacity 0.4s ease, transform 0.4s ease;
+      animation: sealPulse 1.8s infinite ease-in-out;
+    }
+
+    @keyframes sealPulse {
+      0%, 100% { transform: translate(-50%, -50%) scale(1); }
+      50% { transform: translate(-50%, -50%) scale(1.09); }
+    }
+
+    .envelope-wrapper.open .wax-seal {
+      opacity: 0;
+      pointer-events: none;
+      transform: translate(-50%, -50%) scale(0.4);
+    }
+
+    /* GHI CHÚ HƯỚNG DẪN BÊN DƯỚI */
+    .hint-text {
+      color: #ffc2d1;
+      font-size: 0.92rem;
+      opacity: 0.9;
+      text-align: center;
+      transition: opacity 0.3s ease;
+    }
+
+    .btn-reset {
+      display: none;
+      padding: 9px 22px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 117, 143, 0.6);
+      background: rgba(201, 24, 74, 0.35);
+      color: #fff;
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      transition: all 0.25s ease;
+    }
+
+    .btn-reset:hover {
+      background: rgba(201, 24, 74, 0.7);
+      transform: scale(1.05);
+    }
+
+    @media (max-width: 400px) {
+      .envelope-wrapper {
+        width: 305px;
+        height: 210px;
+      }
+      .envelope-wrapper.open .letter {
+        transform: translateY(-130px);
+        height: 315px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Nền trái tim bay -->
+  <div id="bg-hearts"></div>
+
+  <div class="stage">
+    <div class="date-badge">💌 Happy Valentine's Day • 14/02</div>
+
+    <div class="envelope-wrapper" id="envelope" onclick="openEnvelope()">
+      <div class="envelope-back"></div>
+
+      <!-- Lá thư bên trong -->
+      <div class="letter" onclick="event.stopPropagation()">
+        <div class="letter-header">
+          <span>Gửi: Nguyễn Võ Thùy Trâm</span>
+          <span>14/02 ❤️</span>
+        </div>
+        <div class="letter-title">Gửi Nguyễn Võ Thùy Trâm 💕</div>
+        <div class="letter-body" id="letterText"></div>
+        <div class="letter-sign" id="letterSign">Yêu em thật nhiều ❤️</div>
+      </div>
+
+      <div class="envelope-front"></div>
+      <div class="envelope-bottom"></div>
+      <div class="envelope-flap"></div>
+      <div class="wax-seal">❤️</div>
+    </div>
+
+    <div class="hint-text" id="hintText">Chạm vào phong bì để mở thư Valentine 14/2 ✨</div>
+    <button class="btn-reset" id="resetBtn" onclick="closeEnvelope()">Đóng phong bì lại 💌</button>
+  </div>
+
+  <script>
+    const message =
+      "Chúc Nguyễn Võ Thùy Trâm của anh có một ngày Valentine 14/2 thật ngọt ngào, ấm áp và tràn ngập tiếng cười.\n\n" +
+      "Cảm ơn em đã xuất hiện, mang đến cho anh thật nhiều niềm vui và những khoảnh khắc bình yên mỗi ngày.\n\n" +
+      "Mong rằng không chỉ riêng ngày 14/2 này, mà tất cả những ngày sau này tụi mình vẫn luôn nắm tay nhau, cùng cố gắng và hạnh phúc bên nhau thật lâu nhé!";
+
+    const envelope = document.getElementById("envelope");
+    const letterText = document.getElementById("letterText");
+    const letterSign = document.getElementById("letterSign");
+    const hintText = document.getElementById("hintText");
+    const resetBtn = document.getElementById("resetBtn");
+
+    let isOpened = false;
+    let typingTimeout = null;
+    let charIndex = 0;
+
+    function typeLetter() {
+      if (charIndex < message.length) {
+        letterText.textContent += message.charAt(charIndex);
+        charIndex++;
+        letterText.scrollTop = letterText.scrollHeight;
+        typingTimeout = setTimeout(typeLetter, 35);
+      } else {
+        letterSign.classList.add("show");
+      }
+    }
+
+    function openEnvelope() {
+      if (isOpened) return;
+      isOpened = true;
+      envelope.classList.add("open");
+      hintText.style.opacity = "0";
+      setTimeout(() => {
+        hintText.style.display = "none";
+        resetBtn.style.display = "inline-block";
+      }, 300);
+
+      // Bắt đầu chạy chữ sau khi lá thư trượt lên
+      setTimeout(() => {
+        letterText.textContent = "";
+        charIndex = 0;
+        typeLetter();
+      }, 750);
+
+      // Thả thêm chùm tim khi mở thư
+      for (let i = 0; i < 18; i++) {
+        setTimeout(spawnBgHeart, i * 90);
+      }
+    }
+
+    function closeEnvelope() {
+      isOpened = false;
+      if (typingTimeout) clearTimeout(typingTimeout);
+      letterSign.classList.remove("show");
+      envelope.classList.remove("open");
+      resetBtn.style.display = "none";
+      hintText.style.display = "block";
+      setTimeout(() => {
+        hintText.style.opacity = "0.9";
+        letterText.textContent = "";
+        charIndex = 0;
+      }, 450);
+    }
+
+    // Hiệu ứng trái tim bay nền
+    const bgHearts = document.getElementById("bg-hearts");
+    const heartIcons = ["❤️", "💕", "💖", "💗", "🌸"];
+
+    function spawnBgHeart() {
+      const el = document.createElement("div");
+      el.className = "bg-heart";
+      el.textContent = heartIcons[Math.floor(Math.random() * heartIcons.length)];
+      el.style.left = Math.random() * 100 + "vw";
+      el.style.fontSize = (14 + Math.random() * 18) + "px";
+      const duration = 5 + Math.random() * 5;
+      el.style.animationDuration = duration + "s";
+      bgHearts.appendChild(el);
+      setTimeout(() => el.remove(), duration * 1000);
+    }
+
+    setInterval(spawnBgHeart, 450);
+  </script>
+</body>
+</html>
