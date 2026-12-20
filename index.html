@@ -62,7 +62,7 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 26px;
+      gap: 24px;
     }
 
     .date-badge {
@@ -270,6 +270,62 @@
       transform: translate(-50%, -50%) scale(0.4);
     }
 
+    /* CỤM NÚT ĐỒNG Ý / KHÔNG ĐỒNG Ý */
+    .choice-group {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      min-height: 48px;
+      margin-top: 8px;
+    }
+
+    .choice-group.show {
+      display: flex;
+    }
+
+    .btn-yes {
+      padding: 11px 26px;
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(90deg, #ff2a78, #ff758f);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      box-shadow: 0 0 24px rgba(255, 42, 120, 0.75);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .btn-yes:hover {
+      transform: scale(1.07);
+      box-shadow: 0 0 32px rgba(255, 77, 136, 0.95);
+    }
+
+    .btn-no {
+      padding: 11px 22px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 179, 209, 0.45);
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffd6e7;
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: opacity 0.35s ease, transform 0.35s ease, padding 0.35s ease, font-size 0.35s ease;
+    }
+
+    .answer-banner {
+      display: none;
+      padding: 10px 22px;
+      border-radius: 999px;
+      background: rgba(255, 42, 120, 0.25);
+      border: 1px solid rgba(255, 133, 194, 0.65);
+      color: #ffe6f2;
+      font-weight: 700;
+      font-size: 0.98rem;
+      box-shadow: 0 0 25px rgba(255, 42, 120, 0.55);
+    }
+
     /* GHI CHÚ HƯỚNG DẪN BÊN DƯỚI */
     .hint-text {
       color: #ffc2d1;
@@ -326,7 +382,7 @@
           <span>Gửi: Nguyễn Võ Thùy Trâm</span>
           <span>14/02 ❤️</span>
         </div>
-        <div class="letter-title">Gửi Vk Bống của anh 💕</div>
+        <div class="letter-title">Gửi em 💕</div>
         <div class="letter-body" id="letterText"></div>
         <div class="letter-sign" id="letterSign">Yêu em thật nhiều ❤️</div>
       </div>
@@ -338,24 +394,72 @@
     </div>
 
     <div class="hint-text" id="hintText">Chạm vào phong bì để mở thư Valentine 14/2 ✨</div>
+
+    <div class="choice-group" id="choiceGroup">
+      <button class="btn-yes" id="yesBtn" onclick="acceptLove()">Đồng ý ❤️</button>
+      <button class="btn-no" id="noBtn" onclick="shrinkNoBtn()">Không đồng ý</button>
+    </div>
+
+    <div class="answer-banner" id="answerBanner">Yay! Cảm ơn Nguyễn Võ Thùy Trâm đã đồng ý 💖</div>
+
     <button class="btn-reset" id="resetBtn" onclick="closeEnvelope()">Đóng phong bì lại 💌</button>
   </div>
 
   <script>
     const message =
-      "Chúc Vk Bống của anh có một ngày Valentine 14/2 thật ngọt ngào, ấm áp và tràn ngập tiếng cười.\n\n" +
+      "Chúc em  có một ngày Valentine 14/2 thật ngọt ngào, ấm áp và tràn ngập tiếng cười.\n\n" +
       "Cảm ơn em đã xuất hiện, mang đến cho anh thật nhiều niềm vui và những khoảnh khắc bình yên mỗi ngày.\n\n" +
-      "Mong rằng không chỉ riêng ngày 14/2 này, mà tất cả những ngày sau này tụi mình vẫn luôn nắm tay nhau, cùng cố gắng và hạnh phúc bên nhau thật lâu nhé!";
+      "Mong rằng không chỉ riêng ngày 14/2 này, mà tất cả những ngày sau này tụi mình vẫn luôn nắm tay nhau, cùng cố gắng và hạnh phúc bên nhau thật lâu nhé!\n\n" +
+      "Thật ra anh có điều này muốn nói: Từ lúc gặp em, mọi thứ quanh anh đều trở nên dịu dàng hơn. Anh thích em nhiều lắm — em làm người yêu của anh nhé? 💖";
 
     const envelope = document.getElementById("envelope");
     const letterText = document.getElementById("letterText");
     const letterSign = document.getElementById("letterSign");
     const hintText = document.getElementById("hintText");
+    const choiceGroup = document.getElementById("choiceGroup");
+    const yesBtn = document.getElementById("yesBtn");
+    const noBtn = document.getElementById("noBtn");
+    const answerBanner = document.getElementById("answerBanner");
     const resetBtn = document.getElementById("resetBtn");
 
     let isOpened = false;
     let typingTimeout = null;
     let charIndex = 0;
+    let noClicks = 0;
+    const maxNoClicks = 5;
+
+    function resetNoBtn() {
+      noClicks = 0;
+      noBtn.style.display = "inline-block";
+      noBtn.style.opacity = "1";
+      noBtn.style.transform = "scale(1)";
+      noBtn.style.pointerEvents = "auto";
+      yesBtn.style.transform = "scale(1)";
+      answerBanner.style.display = "none";
+    }
+
+    function shrinkNoBtn() {
+      noClicks++;
+      const remain = Math.max(0, 1 - noClicks / maxNoClicks);
+      noBtn.style.opacity = String(remain);
+      noBtn.style.transform = `scale(${Math.max(0.2, remain)})`;
+      yesBtn.style.transform = `scale(${1 + noClicks * 0.08})`;
+
+      if (noClicks >= maxNoClicks) {
+        noBtn.style.pointerEvents = "none";
+        setTimeout(() => {
+          noBtn.style.display = "none";
+        }, 350);
+      }
+    }
+
+    function acceptLove() {
+      choiceGroup.classList.remove("show");
+      answerBanner.style.display = "block";
+      for (let i = 0; i < 32; i++) {
+        setTimeout(spawnBgHeart, i * 65);
+      }
+    }
 
     function typeLetter() {
       if (charIndex < message.length) {
@@ -365,12 +469,14 @@
         typingTimeout = setTimeout(typeLetter, 35);
       } else {
         letterSign.classList.add("show");
+        choiceGroup.classList.add("show");
       }
     }
 
     function openEnvelope() {
       if (isOpened) return;
       isOpened = true;
+      resetNoBtn();
       envelope.classList.add("open");
       hintText.style.opacity = "0";
       setTimeout(() => {
@@ -395,6 +501,8 @@
       isOpened = false;
       if (typingTimeout) clearTimeout(typingTimeout);
       letterSign.classList.remove("show");
+      choiceGroup.classList.remove("show");
+      answerBanner.style.display = "none";
       envelope.classList.remove("open");
       resetBtn.style.display = "none";
       hintText.style.display = "block";
@@ -402,6 +510,7 @@
         hintText.style.opacity = "0.9";
         letterText.textContent = "";
         charIndex = 0;
+        resetNoBtn();
       }, 450);
     }
 
