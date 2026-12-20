@@ -400,13 +400,13 @@
       <button class="btn-no" id="noBtn" onclick="shrinkNoBtn()">Không đồng ý</button>
     </div>
 
-    <div class="answer-banner" id="answerBanner">Yay! Cảm ơn Nguyễn Võ Thùy Trâm đã đồng ý 💖</div>
+    <div class="answer-banner" id="answerBanner">Yay!giờ 2 ta đã là người của nhau rồi 💖</div>
 
     <button class="btn-reset" id="resetBtn" onclick="closeEnvelope()">Đóng phong bì lại 💌</button>
   </div>
 
   <audio id="bgMusic" loop preload="auto">
-    <source id="bgMusicSource" src="./nhac.mp3" type="audio/mpeg" />
+   <source id="bgMusicSource" src="./nhac.mp3" type="audio/mpeg" />
   </audio>
 
   <div style="position: fixed; bottom: 20px; right: 20px; z-index: 9999; display: flex; gap: 8px;">
@@ -438,7 +438,7 @@
     const bgMusic = document.getElementById("bgMusic");
     const bgMusicSource = document.getElementById("bgMusicSource");
     const musicToggleBtn = document.getElementById("musicToggleBtn");
-    const musicPlaylist = ["../code/nhac.mp3", "../code/nhac1.mp3", "../code/nhac2.mp3"];
+    const musicPlaylist = ["./nhac.mp3"];
     let musicIdx = 0;
 
     let isOpened = false;
