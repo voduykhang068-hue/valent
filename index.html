@@ -405,6 +405,19 @@
     <button class="btn-reset" id="resetBtn" onclick="closeEnvelope()">Đóng phong bì lại 💌</button>
   </div>
 
+  <audio id="bgMusic" loop preload="auto">
+    <source id="bgMusicSource" src="../code/nhac.mp3" type="audio/mpeg" />
+  </audio>
+
+  <div style="position: fixed; bottom: 20px; right: 20px; z-index: 9999; display: flex; gap: 8px;">
+    <button id="musicToggleBtn" onclick="toggleBgMusic()" style="padding: 9px 16px; border-radius: 999px; border: 1px solid rgba(255,117,143,0.6); background: rgba(201,24,74,0.45); color: #fff; font-weight: 700; font-size: 0.85rem; cursor: pointer; backdrop-filter: blur(8px);">
+      🎵 Phát nhạc
+    </button>
+    <button onclick="nextBgMusic()" style="padding: 9px 14px; border-radius: 999px; border: 1px solid rgba(255,117,143,0.6); background: rgba(128,15,47,0.65); color: #fff; font-weight: 700; font-size: 0.85rem; cursor: pointer; backdrop-filter: blur(8px);">
+      ⏭ Đổi bài
+    </button>
+  </div>
+
   <script>
     const message =
       "Chúc em  có một ngày Valentine 14/2 thật ngọt ngào, ấm áp và tràn ngập tiếng cười.\n\n" +
@@ -422,11 +435,45 @@
     const answerBanner = document.getElementById("answerBanner");
     const resetBtn = document.getElementById("resetBtn");
 
+    const bgMusic = document.getElementById("bgMusic");
+    const bgMusicSource = document.getElementById("bgMusicSource");
+    const musicToggleBtn = document.getElementById("musicToggleBtn");
+    const musicPlaylist = ["../code/nhac.mp3", "../code/nhac1.mp3", "../code/nhac2.mp3"];
+    let musicIdx = 0;
+
     let isOpened = false;
     let typingTimeout = null;
     let charIndex = 0;
     let noClicks = 0;
     const maxNoClicks = 5;
+
+    function syncMusicBtn() {
+      musicToggleBtn.textContent = bgMusic.paused ? "🎵 Phát nhạc" : "⏸ Tắt nhạc";
+    }
+
+    function playBgMusicOnce() {
+      if (!bgMusic || !bgMusic.paused) return;
+      bgMusic.play().then(syncMusicBtn).catch(() => {});
+    }
+
+    function toggleBgMusic() {
+      if (bgMusic.paused) {
+        bgMusic.play().then(syncMusicBtn).catch(() => {});
+      } else {
+        bgMusic.pause();
+        syncMusicBtn();
+      }
+    }
+
+    function nextBgMusic() {
+      const wasPlaying = !bgMusic.paused;
+      musicIdx = (musicIdx + 1) % musicPlaylist.length;
+      bgMusicSource.src = musicPlaylist[musicIdx];
+      bgMusic.load();
+      if (wasPlaying) {
+        bgMusic.play().then(syncMusicBtn).catch(() => {});
+      }
+    }
 
     function resetNoBtn() {
       noClicks = 0;
@@ -476,6 +523,7 @@
     function openEnvelope() {
       if (isOpened) return;
       isOpened = true;
+      playBgMusicOnce();
       resetNoBtn();
       envelope.classList.add("open");
       hintText.style.opacity = "0";
